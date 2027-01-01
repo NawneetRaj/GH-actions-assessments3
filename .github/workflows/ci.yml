@@ -1,0 +1,39 @@
+name: My First CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    name: CI Build Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Display welcome message
+      - name: Welcome Message
+        run: echo "Welcome to Nawneet's GitHub Actions CI Pipeline"
+
+      # Step 3: Display current date
+      - name: Display Current Date
+        run: date
+
+      # Step 4: List repository files
+      - name: List Repository Files
+        run: ls -la
+
+      # Step 5: Verify index.html exists
+      - name: Verify index.html
+        run: |
+          if [ -f index.html ]; then
+            echo "SUCCESS: index.html file exists"
+          else
+            echo "ERROR: index.html file not found"
+            exit 1
+          fi
